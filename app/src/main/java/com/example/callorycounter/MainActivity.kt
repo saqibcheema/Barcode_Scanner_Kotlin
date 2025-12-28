@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,7 +45,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen(){
+fun MainScreen(viewModel: FoodViewModel = viewModel()){
     val context = LocalContext.current
     var scannedText by remember { mutableStateOf("No barcode scanned yet") }
     var isScannerOpen by remember { mutableStateOf(false) }
@@ -57,10 +59,12 @@ fun MainScreen(){
         contract = ActivityResultContracts.RequestPermission(),
         onResult = { granted -> hasCameraPermission = granted }
     )
+
     if (isScannerOpen) {
         if (hasCameraPermission) {
             BarcodeScannerView { result ->
                 scannedText = result
+                viewModel.fetchProduct(result)
                 isScannerOpen = false
             }
         } else {
@@ -76,6 +80,18 @@ fun MainScreen(){
         ){
             Text(text = "Result: $scannedText")
             Spacer(modifier = Modifier.height(20.dp))
+            viewModel.productData?.let {result->
+                Text(text = "Product Name: ${result.product_name}")
+                Text(text = "Calories: ${result.nutriments?.calories ?: "N/A"}")
+                Text(text = "Protein: ${result.nutriments?.protein ?: "N/A"}")
+                Text(text = "Fat: ${result.nutriments?.fat ?: "N/A"}")
+
+            }
+            Spacer(Modifier.height(30.dp))
+
+            if(viewModel.isLoading){
+                CircularProgressIndicator()
+            }
             Button(onClick = {isScannerOpen = true}) {
                 Text(text = "OpenScanner")
             }
