@@ -27,12 +27,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.ButtonDefaults
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,9 +79,9 @@ fun MainScreen(viewModel: FoodViewModel = viewModel()){
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ){
-            Text(text = "Result: $scannedText")
-            Spacer(modifier = Modifier.height(20.dp))
-            viewModel.productData?.let {result->
+            Text(text = "Result: $scannedText")  //string data
+            Spacer(modifier = Modifier.height(20.dp)) // between string and product data
+            viewModel.productData?.let {result->              //safety check
                 Text(text = "Product Name: ${result.product_name}")
                 Text(text = "Calories: ${result.nutriments?.calories ?: "N/A"}")
                 Text(text = "Protein: ${result.nutriments?.protein ?: "N/A"}")
@@ -92,7 +93,13 @@ fun MainScreen(viewModel: FoodViewModel = viewModel()){
             if(viewModel.isLoading){
                 CircularProgressIndicator()
             }
-            Button(onClick = {isScannerOpen = true}) {
+            Button(
+                onClick = { isScannerOpen = true },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF2E8B57), // Button ka background color
+                    contentColor = Color.White    // Text ka color (Green pe White acha lagta h)
+                )
+            ) {
                 Text(text = "OpenScanner")
             }
         }
