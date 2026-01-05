@@ -15,8 +15,8 @@ class FoodViewModel : androidx.lifecycle.ViewModel(){
     fun fetchProduct(barcode : String){
         viewModelScope.launch {
             isLoading = true
-            errorMessage = null // Reset error before new search
-            productData = null  // Reset old data
+            errorMessage = null
+            productData = null
 
             try {
                 val response = RetrofitInstance.api.foodApiService(barcode)
@@ -29,7 +29,7 @@ class FoodViewModel : androidx.lifecycle.ViewModel(){
 
             }catch (e : Exception){
                 e.printStackTrace()
-                // Handle network errors (no internet, timeout)
+
                 errorMessage = "Network Error: Check your internet."
             }finally {
                 isLoading = false

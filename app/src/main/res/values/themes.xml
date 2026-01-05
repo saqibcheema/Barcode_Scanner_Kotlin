@@ -2,4 +2,13 @@
 <resources>
 
     <style name="Theme.Callorycounter" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FFFFFF</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.Callorycounter</item>
+    </style>
+
 </resources>
