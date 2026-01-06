@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.callorycounter" />
+                  <option name="mobileSdkAppId" value="1:802761499196:android:9ce33690dd4ad84dc2d939" />
+                  <option name="projectId" value="calorie-counter-be5c6" />
+                  <option name="projectNumber" value="802761499196" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

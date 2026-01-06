@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "805116999278",
+    "project_id": "caloriecounter-89a95",
+    "storage_bucket": "caloriecounter-89a95.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:805116999278:android:8b751273d981f3162b987f",
+        "android_client_info": {
+          "package_name": "com.example.callorycounter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-HZTKBjtiT9FMRwdrCPSYMwE8Tf4rHh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
